@@ -87,7 +87,7 @@ npx -y skills add affaan-m/everything-claude-code --skill tdd-workflow --skill s
    |---|---|---|
    | 1 | `pnpm db:start` | 已經在跑就不用再執行 |
    | 2 | `pnpm api:dev` | FastAPI，聽 `0.0.0.0:8000` 讓手機連得到；API 文件在 http://127.0.0.1:8000/docs |
-   | 3 | `pnpm mobile` | Expo，用手機的 Expo Go 掃 QR code |
+   | 3 | `pnpm mobile` | Expo，用手機的 Expo Go 掃 QR code；用 Android 模擬器的話改執行 `pnpm android`（先在 Android Studio 開好模擬器） |
 
 7. **手機和電腦要連同一個 Wi-Fi**。手機上的 `localhost` 指的是手機自己，所以 App 會自動改用電腦的區網 IP 連 Supabase 和 FastAPI；Windows 第一次會跳出防火牆提示，要允許。
 8. 在 App 首頁點「**連線檢查（開發用）**」（路由 `/dev/connection`，只在開發模式出現），確認 Supabase、FastAPI 兩項都顯示「正常」。
@@ -145,6 +145,7 @@ npx -y skills add affaan-m/everything-claude-code --skill tdd-workflow --skill s
 | `pnpm db:types` | 依資料庫產生 TypeScript 型別 |
 | `pnpm api:dev` | 啟動 FastAPI（開發模式） |
 | `pnpm mobile` | 啟動 Expo |
+| `pnpm android` | 啟動 Expo 並在 Android 模擬器開啟 |
 | `pnpm lint` | ESLint（mobile）＋ ruff（api） |
 | `pnpm typecheck` | TypeScript 型別檢查 |
 | `pnpm test` | Jest（mobile）＋ pytest（api） |
@@ -164,6 +165,8 @@ npx -y skills add affaan-m/everything-claude-code --skill tdd-workflow --skill s
 | Expo Go 要求登入或打不開專案 | 確認 `npx expo login` 和手機 Expo Go 登入的是同一個帳號 |
 | `pnpm` 版本不對 | 專案的 `packageManager` 會自動切換；不行的話 `npm i -g pnpm` 更新 |
 | 換行符號讓整個檔案變成 diff | 專案有 `.gitattributes` 統一 LF；重新 clone 或執行 `git add --renormalize .` |
+| `pnpm android` 卡在「Fetching Expo Go」很久 | 自動下載 Expo Go 卡住了。按 Ctrl+C 停掉，到 https://github.com/expo/expo-go-releases/releases 下載對應版本的 APK（SDK 58 → Expo-Go-58.0.6.apk），執行 `adb install -r <apk 路徑>` 安裝，再重新執行 `pnpm android` |
+| 找不到 `adb` 指令 | Windows 的 PATH 裡如果寫成 `%ANDROID_HOME%platform-tools` 可能不會展開；改用完整路徑 `%LOCALAPPDATA%AndroidSdkplatform-toolsadb`，或把 PATH 改成實際路徑 |
 | 拉下新的 migration 後 App 出錯 | 執行 `pnpm db:reset` 與 `pnpm db:types` |
 | 資料庫想重來 | `pnpm db:reset` |
 | 裝了 skill 但叫不出來 | 重開 Claude Code |

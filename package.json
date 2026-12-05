@@ -12,6 +12,7 @@
     "db:types": "supabase gen types typescript --local --schema public > apps/mobile/src/lib/database.types.ts",
     "api:dev": "uv run --directory services/api fastapi dev --host 0.0.0.0",
     "mobile": "pnpm --filter mobile start",
+    "android": "pnpm --filter mobile android",
     "lint": "pnpm --filter mobile lint && pnpm api:lint",
     "typecheck": "pnpm --filter mobile typecheck",
     "test": "pnpm --filter mobile test && pnpm api:test",
