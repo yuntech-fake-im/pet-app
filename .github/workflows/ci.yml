@@ -37,7 +37,7 @@ jobs:
         working-directory: services/api
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2 # 此 action 不提供 v10 這種主版本 tag
         with:
           enable-cache: true
       - run: uv sync --locked
