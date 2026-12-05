@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+
+# pnpm 12 預設擋下套件的 install script，這裡明確列出允許／不允許
+allowBuilds:
+  '@parcel/watcher': false
