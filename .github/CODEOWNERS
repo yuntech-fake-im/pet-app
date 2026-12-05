@@ -1,0 +1,23 @@
+# 列在這裡的檔案，在團隊模式（plan.md §3.3）下必須由負責人核准才能合併。
+# 一人模式時沒有分支保護，這個檔案不會產生作用。
+
+# 規則與跨功能決定
+/CLAUDE.md                     @ttdragon0722
+/plan.md                       @ttdragon0722
+/docs/shared.md                @ttdragon0722
+/docs/agents/                  @ttdragon0722
+
+# 資料表
+/supabase/migrations/          @ttdragon0722
+/supabase/config.jsonc         @ttdragon0722
+
+# 鎖定版本與工具設定
+/package.json                  @ttdragon0722
+/pnpm-workspace.yaml           @ttdragon0722
+/.nvmrc                        @ttdragon0722
+/apps/mobile/package.json      @ttdragon0722
+/services/api/pyproject.toml   @ttdragon0722
+/services/api/.python-version  @ttdragon0722
+
+# CI 與本檔
+/.github/                      @ttdragon0722

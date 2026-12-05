@@ -137,7 +137,7 @@ pet-app/
 | Expo 範本 | `create-expo-app` 預設範本（含 Expo Router + TypeScript），再 `reset-project` 清掉範例。初始化時為 **SDK 58** |
 | Expo 帳號 | 每人各自註冊；Expo Go 規定 CLI 和手機上的 App 要登入同一個帳號 |
 | Google Maps API Key | 現在不申請（Expo Go 的 Android 地圖不需要）；改用 Development Build 或上架時再申請 |
-| GitHub | 開 GitHub Organization，repo 設 public（GitHub Free 的 private repo 不能設分支保護）；`main` 分支保護：必須走 PR、1 人審查、CI 通過 |
+| GitHub | 開 GitHub Organization，repo 設 public（GitHub Free 的 private repo 不能設分支保護）；分支保護依工作模式切換，見 §3.3 |
 | Git 慣例 | `.gitattributes` 設 `* text=auto eol=lf`；conventional commits；branch 命名 `<type>/<issue 編號>-<簡述>` |
 
 #### 環境變數
@@ -190,6 +190,20 @@ pet-app/
 ### 3.3 開發流程（每個功能）
 
 **md 檔記錄「決定」，GitHub Issues 管理「工作分配與進度」。**
+
+#### 工作模式（目前：**一人模式**）
+
+| | 一人模式（負責人自己開發） | 團隊模式（有組員加入後） |
+|---|---|---|
+| Git | 直接 commit／push 到 `main`，不開 branch、不開 PR | 一律開 branch → PR；`main` 有分支保護 |
+| CI | push 後照樣跑；失敗會通知，但不擋 push | 必須通過才能合併 |
+| 審查 | 無 | 1 人審查；`.github/CODEOWNERS` 列的檔案必須由負責人核准 |
+| 功能流程 | 只有 `shared.md`、`join-login` 走完整流程（下圖 ①–④），因為組員之後要接手；其他功能 ① `/grilling` 定案後直接實作，不開 spec／ticket issue | 每個功能都走完整流程 |
+
+**切換到團隊模式**（第一位組員加入時，由負責人做一次）：
+1. 組員在 Organization 的角色設 **Member**，repo 權限給 **Write**（不給 Admin）。
+2. 開啟 `main` 分支保護：必須走 PR、1 人審查、**Require review from Code Owners**、CI 兩個 job（`mobile (lint / typecheck / test)`、`api (ruff / pytest)`）通過、管理員可繞過。
+3. 把上表的「目前」改成**團隊模式**。
 
 ```
 docs/features/<功能>.md（草稿）
