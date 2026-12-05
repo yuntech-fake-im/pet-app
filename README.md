@@ -10,6 +10,8 @@
 
 | 指令 | 用途 |
 |---|---|
+| **`pnpm dev`** | **一次啟動全部**：Supabase → FastAPI → Expo（顯示 QR code）。Ctrl+C 會關掉 Expo 和 FastAPI，Supabase 留在背景 |
+| **`pnpm dev:android`** | 同上，並直接在 Android 模擬器開啟 App |
 | `pnpm db:start` / `pnpm db:stop` | 啟動／停止本機 Supabase（需要 Docker Desktop） |
 | `pnpm db:reset` | 重建資料庫，套用 migration 與 seed |
 | `pnpm db:types` | 產生 `apps/mobile/src/lib/database.types.ts` |

@@ -81,7 +81,10 @@ npx -y skills add affaan-m/everything-claude-code --skill tdd-workflow --skill s
    - `services/api/.env.example` 複製成 `services/api/.env`，填入 `SUPABASE_URL` 和 `SUPABASE_SECRET_KEY`。
    - **secret key 只能放在 `services/api/.env`**，絕對不能放進 `EXPO_PUBLIC_` 開頭的變數。
 5. 套用資料庫結構與種子資料：`pnpm db:reset`。
-6. 開三個終端機，分別執行：
+6. 一個指令啟動全部：`pnpm dev`（手機掃 QR code）或 `pnpm dev:android`（Android 模擬器）。
+   - 依序啟動 Supabase → FastAPI（log 前面標 `[api]`）→ Expo；Expo 的 QR code 和快捷鍵（`a` 開 Android、`r` 重新載入）照常可用。
+   - Ctrl+C 會一起關掉 Expo 和 FastAPI；Supabase 留在背景，要關用 `pnpm db:stop`。
+   - 想分開看各服務的 log 時，也可以開三個終端機分別執行：
 
    | 終端機 | 指令 | 說明 |
    |---|---|---|
@@ -140,6 +143,7 @@ npx -y skills add affaan-m/everything-claude-code --skill tdd-workflow --skill s
 
 | 指令 | 用途 |
 |---|---|
+| `pnpm dev` / `pnpm dev:android` | 一次啟動 Supabase、FastAPI、Expo（手機／Android 模擬器） |
 | `pnpm db:start` / `pnpm db:stop` | 啟動／停止本機 Supabase |
 | `pnpm db:reset` | 重建資料庫，套用所有 migration 與 seed |
 | `pnpm db:types` | 依資料庫產生 TypeScript 型別 |
