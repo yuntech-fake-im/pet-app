@@ -137,7 +137,7 @@ pet-app/
 | Expo 範本 | `create-expo-app` 預設範本（含 Expo Router + TypeScript），再 `reset-project` 清掉範例。初始化時為 **SDK 58** |
 | Expo 帳號 | 每人各自註冊；Expo Go 規定 CLI 和手機上的 App 要登入同一個帳號 |
 | Google Maps API Key | 現在不申請（Expo Go 的 Android 地圖不需要）；改用 Development Build 或上架時再申請 |
-| GitHub | 開 GitHub Organization，repo 設 private；`main` 分支保護：必須走 PR、1 人審查、CI 通過 |
+| GitHub | 開 GitHub Organization，repo 設 public（GitHub Free 的 private repo 不能設分支保護）；`main` 分支保護：必須走 PR、1 人審查、CI 通過 |
 | Git 慣例 | `.gitattributes` 設 `* text=auto eol=lf`；conventional commits；branch 命名 `<type>/<issue 編號>-<簡述>` |
 
 #### 環境變數
@@ -166,7 +166,7 @@ pet-app/
 
 #### 步驟
 
-1. 建立 GitHub Organization 與 private repo，邀請組員；設定 `main` 分支保護。本機 `git init` 並連上 repo。
+1. 建立 GitHub Organization 與 public repo，邀請組員；設定 `main` 分支保護。本機 `git init` 並連上 repo。
 2. 建立根目錄：`package.json`（`packageManager`、`engines`、根目錄指令）、`pnpm-workspace.yaml`、`.nvmrc`、`.gitattributes`、`.gitignore`、`README.md`。
 3. 確認商店上的 Expo Go 支援哪一版 SDK，用該版的預設範本在 `apps/mobile` 建立 Expo 專案，`reset-project`，建立 `src/` 資料夾與 `@/` 路徑別名，確認 TypeScript strict。
 4. 設定 ESLint（`npx expo lint`）、Prettier、jest-expo + RNTL，放一個範例測試。

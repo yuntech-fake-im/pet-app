@@ -78,3 +78,17 @@
 - [ ] 照片是畫面主角
 - [ ] 四種狀態都有處理，文案具體
 - [ ] 深色模式、大字級、減少動態效果下都正常
+
+## Agent skills
+
+### Issue tracker
+
+Issue（spec、ticket）放在 GitHub Issues（yuntech-fake-im/pet-app），用 `gh` CLI 操作。See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+使用預設的五個標籤：needs-triage、needs-info、ready-for-agent、ready-for-human、wontfix。See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context：根目錄一份 `GLOSSARY.md` + `docs/adr/`（需要時才建立）。See `docs/agents/domain.md`.
